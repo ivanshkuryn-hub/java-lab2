@@ -4,7 +4,7 @@ import com.example.lab2.entity.TranslationRequest;
 import com.example.lab2.entity.TranslationResult;
 import com.example.lab2.repository.TranslationRequestRepository;
 import org.springframework.web.bind.annotation.*;
-
+import java.util.List;
 
 
 @RestController
@@ -34,4 +34,9 @@ public class TranslationController {
     public TranslationRequest get(@PathVariable Long id) {
         return repository.findById(id).orElseThrow();
     }
+    @GetMapping("/search")
+public List<TranslationRequest> search(@RequestParam String targetLang) {
+    return repository.findRequestsByTargetLang(targetLang);
+    }
+
 }
